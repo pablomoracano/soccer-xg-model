@@ -1,0 +1,19 @@
+Variable,Definition,Type,Units,Original source,Processing
+shot_id,StatsBomb event id of the shot,string,-,event.id,none
+match_id,StatsBomb match id,integer,-,matches file,none
+season,Season of the match,string,-,matches file,season id mapped to name
+match_date,Date of the match,date (string),-,matches file,none
+home_team / away_team,Teams in the match,string,-,matches file,none
+team / player,Shooting team and player,string,-,event.team / event.player,none
+"period, minute, second",Time of the shot,integer,period; min; s,event,none
+"x, y",Shot location,float,yards (120 x 80 grid),event.location,clipped to the pitch (1 shot)
+distance,"Distance to the centre of the goal (120, 40)",float,yards,"derived from x, y",Euclidean distance
+angle,Angle subtended by the two posts,float,degrees,"derived from x, y","arctan2 formula, Section 5"
+header,Shot taken with the head,0/1,-,shot.body_part,1 if body part = Head
+under_pressure,Shooter under pressure by an opponent,0/1,-,event.under_pressure,missing -> 0 (key only present if True)
+first_time,Shot taken with the first touch,0/1,-,shot.first_time,missing -> 0 (key only present if True)
+shot_type,Open Play / Free Kick / Corner,string,-,shot.type,penalties removed
+"body_part, technique, play_pattern",Descriptive shot attributes (not used as predictors),string,-,shot / event,none
+outcome,"Shot outcome (Goal, Saved, Off T, ...)",string,-,shot.outcome,none
+goal,"Response Y: 1 = goal, 0 = no goal",0/1,-,shot.outcome,1 if outcome = Goal
+statsbomb_xg,StatsBomb's professional xG (external benchmark only),float,probability,shot.statsbomb_xg,never used as a predictor
